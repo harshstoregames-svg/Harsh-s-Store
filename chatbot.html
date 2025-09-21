@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Support Chatbot - Multi Typing Answer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(120deg,#23243a 0%, #2bdfbe 100%);
+            font-family: 'Inter', Arial, sans-serif;
+        }
+        .chatbot-fullpage-wrapper {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(135deg,#202142e8 40%,#53efc8f7 100%);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: flex-start;
+            z-index: 99999;
+            min-height: 100vh;
+            overflow-y: auto;
+        }
+        .chatbot-main-box {
+            width: 98%;
+            max-width: 510px;
+            margin-top: 45px;
+            background: #25244c;
+            border-radius: 20px;
+            box-shadow: 0 14px 48px 0 rgba(52,234,208,0.15), 0 4px 16px #0bf3c07a;
+            padding: 28px 21px 23px 21px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-height: 650px;
+        }
+        .chatbot-header {
+            display: flex; align-items: center; justify-content: center;
+            gap: 11px;
+            font-size: 1.52em;
+            font-weight: 700;
+            color: #51ffe5;
+            margin-bottom: 8px;
+            letter-spacing: 0.01em;
+            text-shadow: 0 4px 16px #0bf3c027;
+        }
+        .chatbot-header .icon-robot {
+            font-size: 1.25em;
+            background: linear-gradient(60deg,#43ecd8 60%,#2b9be3 100%);
+            border-radius: 50%;
+            color: #161e22;
+            padding: 8px 10px 7px 10px;
+            box-shadow: 0 3px 18px #50f6e36e;
+        }
+        .chatbot-desc {
+            color: #c3ffed;
+            text-align: center;
+            margin-bottom: 18px;
+            font-size: 1.11em;
+        }
+        .chatbot-questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .chatbot-question-block {
+            margin-bottom: 6px;
+        }
+        .chatbot-question-btn {
+            width: 100%;
+            background: linear-gradient(90deg,#36ded0 70%,#2b92ff 120%);
+            color: #1a1932;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 1.07em;
+            cursor: pointer;
+            text-align: left;
+            font-weight: 600;
+            transition: background 0.20s, color 0.15s, box-shadow 0.2s;
+        }
+        .chatbot-question-btn:hover,.chatbot-question-btn:focus {
+            background: linear-gradient(92deg,#2375ef 60%,#53fae8 160%);
+            color: #fff;
+            box-shadow: 0 6px 28px #0ff1e6a9, 0 1px 3px #27497950;
+        }
+        .chatbot-answer {
+            margin: 21px 0 12px 5px;
+            background: linear-gradient(135deg,#212136 60%, #1be1b3 220%);
+            color: #fff;
+            border-radius: 10px;
+            padding: 16px 15px 16px 18px;
+            font-size: 1.12em;
+            box-shadow: 0 4px 18px 0 #0ff1e63e;
+            min-height: 30px;
+            line-height: 1.7;
+            letter-spacing: .01em;
+            animation: fadeIn .4s;
+        }
+        .typing-cursor {
+            display: inline-block;
+            width:8px;
+            background: #3cf0bc;
+            height: 1.1em;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+            vertical-align: bottom;
+        }
+        @keyframes blink { 0% {opacity:1;} 50% {opacity:0.32;} 100%{opacity:1;} }
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+        .chatbot-footer {
+            text-align: center;
+            margin-top: 38px;
+            font-size: 1.03em;
+            color: #8ffee1;
+        }
+        @media (max-width:630px){
+            .chatbot-main-box{margin-top:13px;}
+            .chatbot-header{font-size:1em;}
+        }
+    </style>
+</head>
+<body>
+<div class="chatbot-fullpage-wrapper" id="chatbotFullpage">
+    <div class="chatbot-main-box">
+        <div class="chatbot-header">
+            <span class="icon-robot">🤖</span> 
+                Support Chatbot
+        </div>
+        <div class="chatbot-desc">
+            Hi! I’m your virtual assistant.<br>
+            <b>Click any question</b> below to view its detailed answer ― each answer will appear below the question, with a typing effect!
+        </div>
+        <div class="chatbot-questions-list" id="fpQuestionsList">
+            <!-- Questions will be injected here -->
+        </div>
+        <div class="chatbot-footer">
+            Still need help? Email us at <b>support@harshsstore.com</b>
+        </div>
+    </div>
+</div>
+<script>
+const questions = [
+    "How can I reset my password?",
+    "My download isn't starting, what should I do?",
+    "What is your refund policy?",
+    "How do I change my account email?",
+    "How do I update a game?",
+    "How can I contact customer support?",
+    "Login failed! What should I do?",
+    "What payment methods are accepted?",
+    "Where can I find my game activation key?",
+    "I get an error during installation. Help!",
+    "How can I check my game playtime?",
+    "Can I enable parental controls on my account?",
+    "How do I delete my account?",
+    "Where can I view my achievements?",
+    "How can I gift a game to a friend?"
+];
+const answers = [
+    "Resetting your password is simple! On the Sign In page, click <b>'Forgot Password'</b>, enter your registered email, and follow the instructions sent in your inbox. Already logged in? Go to <b>Account Settings → Change Password</b>.",
+    "Make sure:<ul><li>You are logged in.</li><li>You have a stable internet connection.</li><li>No VPN or download blocker is running.</li><li>Try reloading the page or a different browser.</li></ul>If it still doesn't work, please contact support!",
+    "<b>Refunds</b> are possible only if your total playtime for the game is less than 2 hours and within 14 days of purchase. Go to <b>Library → Select Game → Request Refund</b> — most refunds process within 1-3 working days after approval.",
+    "Go to <b>Account Settings</b> &rarr; <b>Change Email</b>. Enter your new email and confirm via the verification link sent to your new address. Now you can log in using your new email!",
+    "Games update automatically when you launch them if an update is available. To update manually, go to <b>Library</b>, select the game, and click <b>'Update'</b>.",
+    "You can contact us by:<ul><li>Emailing <b>support@harshsstore.com</b></li><li>Using the <b>contact form</b> at the site footer.</li></ul>We'll get back to you within 24 hours.",
+    "<b>Steps:</b><ul><li>Check your email & password.</li><li>Use <b>Forgot Password</b> if needed.</li><li>Clear browser cache or try another browser/device.</li></ul>Not working? Contact support for help.",
+    "We accept:<ul><li>Credit/Debit Cards (Visa, MasterCard, Rupay)</li><li>UPI</li><li>Net Banking</li><li>Wallets (Paytm, PhonePe, Google Pay)</li></ul>All transactions are secure.",
+    "Your activation key is visible in your <b>Game Library</b> under the specific game’s details. After purchase, check the <b>Activation Key</b> section.",
+    "Try redownloading the setup file, ensure you have enough free space, and temporarily disable antivirus/firewall. If you still get errors, take a screenshot and send to support.",
+    "Open your <b>Library</b>, select the game — your total playtime will show under its details.",
+    "Absolutely! Go to <b>Account Settings &rarr; Parental Controls</b>, set a PIN, and enable restrictions as required for age/content.",
+    "Go to <b>Settings &rarr; Delete Account</b> and carefully follow the prompts. Remember: this action is permanent, and you will lose all data and purchases.",
+    "You can see achievements on your <b>profile page</b> or in each game’s main page.",
+    "To gift a game, select the game, click <b>'Gift this Game'</b>, enter your friend's email (should be registered), add a message and proceed. Gift will be sent instantly!"
+];
+
+// Render all questions
+const qlist = document.getElementById("fpQuestionsList");
+for(let i=0; i<questions.length; ++i){
+    const block = document.createElement('div');
+    block.className = 'chatbot-question-block';
+    block.innerHTML = `<button class="chatbot-question-btn" data-index="${i}">${i+1}. ${questions[i]}</button>
+        <div class="chatbot-answer" id="ans${i}" style="display:none;"></div>`;
+    qlist.appendChild(block);
+}
+
+// Typewriter function
+function typeAnswerInline(element, text, speed = 16) {
+    element.innerHTML = ""; // clear before type
+    element.style.display = "block";
+    let i = 0, tagOpen=false, tag='', out='';
+    let cursor = '<span class="typing-cursor"></span>';
+    function typeLoop() {
+        if(i<text.length) {
+            let c = text[i];
+            if (c === "<") tagOpen = true;
+            if (tagOpen) tag += c;
+            else out += c;
+            if (c === ">" && tagOpen) {
+                out += tag;
+                tagOpen=false; tag='';
+            }
+            element.innerHTML = out + cursor;
+            i++;
+            setTimeout(typeLoop, (text[i]===" ")?speed*.38:speed);
+        } else {
+            element.innerHTML = out;
+        }
+    }
+    typeLoop();
+}
+
+// Logic: Each Q shows its answer below, typewriter style (toggle on click)
+document.querySelectorAll('.chatbot-question-btn').forEach(function(btn){
+    btn.addEventListener("click", function(){
+        const idx = btn.getAttribute('data-index');
+        const ansbox = document.getElementById("ans"+idx);
+
+        // Hide any running animation
+        if(ansbox.style.display==="block") { ansbox.style.display="none"; return; }
+        // Hide all open answers except current
+        document.querySelectorAll('.chatbot-answer').forEach(el=>{if(el!==ansbox)el.style.display="none";});
+        typeAnswerInline(ansbox, answers[idx]);
+        ansbox.scrollIntoView({behavior:"smooth",block:"center"});
+    });
+});
+</script>
+</body>
+</html>

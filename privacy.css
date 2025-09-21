@@ -1,0 +1,133 @@
+/* Basic Reset and Font */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #f8f9fa;
+  min-height: 100vh;
+  background: #101624;
+  overflow-x: hidden;
+}
+
+.header, .nav {
+  width: 100%;
+  background: rgba(16, 22, 36, 0.97);
+  color: #fff;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+}
+.nav .brand {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #efc750;
+  text-decoration: none;
+  margin-right: 32px;
+}
+.nav .links a {
+  color: #fff;
+  text-decoration: none;
+  margin-right: 20px;
+  font-weight: 500;
+  font-size: 1.05rem;
+  transition: color 0.18s;
+}
+.nav .links a:hover {
+  color: #efc750;
+}
+.nav .links {
+  display: inline-block;
+}
+
+/* Hero Animation & Background */
+.hero-privacy {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.hero-bg {
+  z-index: 1;
+  position: absolute;
+  width: 100vw;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 780px;
+  height: 320px;
+  background: radial-gradient(circle at 50% 40%, #bb6aff44 20%, transparent 80%);
+  transform: translate(-50%, -50%);
+  opacity: 0.55;
+  filter: blur(30px);
+  z-index: 2;
+}
+
+/* Simple star canvas style, no JS so background is just dark with glow effect */
+#stars {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  background: transparent;
+  z-index: 1;
+}
+
+/* Privacy Content Styling */
+.privacy-container {
+  position: relative;
+  z-index: 10;
+  max-width: 720px;
+  background: rgba(20, 25, 40, 0.92);
+  margin: 120px auto 48px auto;
+  padding: 40px 32px 32px 32px;
+  border-radius: 22px;
+  box-shadow: 0 4px 32px 0 #28224322;
+  backdrop-filter: blur(4px);
+  animation: fadein 1.5s;
+}
+
+.privacy-container h1 {
+  font-size: 2rem;
+  color: #efc750;
+  margin-bottom: 18px;
+}
+.privacy-container .date {
+  font-size: 1.05rem;
+  color: #bbb;
+  margin-bottom: 18px;
+}
+.privacy-container h2 {
+  color: #96b4f6;
+  font-size: 1.3rem;
+  margin: 18px 0 8px 0;
+}
+.privacy-container ul {
+  margin-bottom: 14px;
+  margin-top: 2px;
+  padding-left: 18px;
+}
+.privacy-container li {
+  line-height: 1.7;
+}
+.privacy-container p {
+  margin-bottom: 12px;
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(40px);}
+  to { opacity: 1; transform: translateY(0);}
+}

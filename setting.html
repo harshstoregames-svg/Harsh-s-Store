@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Settings | Xtreme Harsh Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+body {
+  margin: 0;
+  min-height:100vh;
+  font-family: 'Inter', Arial, sans-serif;
+  background: linear-gradient(120deg,#181824 0%, #38e0ca 140%);
+  color: #eaf8f7;
+}
+.set-wrap {
+  width: 98vw; max-width: 540px;
+  margin: 46px auto 30px auto;
+  background: #24254b;
+  border-radius: 22px;
+  box-shadow: 0 10px 48px #2cede270, 0 2px 18px #18383c80;
+  padding: 36px 22px 22px 22px;
+}
+.set-title {
+  font-size:2.05em; color:#65fff0;font-weight:700;text-align:center;letter-spacing:.02em;
+  text-shadow:0 2px 26px #32ffc578;
+  margin-bottom: 19px;
+}
+.set-section-h {
+  color: #ffc184;
+  font-size:1.18em;
+  margin:26px 0 13px 0;font-weight:700;
+  letter-spacing:.02em;
+}
+.set-row {
+  display: flex; align-items:center;justify-content:space-between;
+  margin-bottom:11px;
+}
+.set-label {
+  font-size:1.07em;
+  color:#c7fff8;
+  font-weight:500;
+}
+.set-input, .set-select {
+  padding:8px 12px;
+  border-radius:7px;
+  border:none;
+  font-size:1em;
+  background:#242b4c;
+  color:#fff;
+}
+.set-input:disabled {color:#8ef3ca;opacity:.83}
+.set-photo {
+  width:70px; height:70px;
+  border-radius:50%; object-fit:cover;
+  margin-right:16px;
+  border:3px solid #252b4c;
+  box-shadow:0 2px 24px #40ffdb38;
+}
+.set-photo-row {display:flex;align-items:center; margin-bottom:17px;}
+.set-photo-btn {
+  background: #65fff0;
+  color: #18383c;
+  font-weight:bold;
+  padding:7px 16px;
+  border-radius:8px;
+  border:none;
+  margin-left:12px;
+  cursor:pointer;
+}
+.set-photo-btn:hover{background:#08e0b6;}
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  margin-left:10px;
+}
+.switch input {opacity: 0; width: 0; height: 0;}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #394871;transition: .3s;border-radius:24px;
+}
+.slider:before {
+  position: absolute; content: "";
+  height:18px;width:18px;left:4px;bottom:3px;
+  background-color: #fff; transition:.3s; border-radius:50%;
+  box-shadow:0 2px 12px #3aefefa2;
+}
+input:checked + .slider {
+  background-color: #15d5ad;
+}
+input:checked + .slider:before {
+  transform: translateX(18px);
+}
+.set-note {
+  color: #aaffee;
+  font-size: 0.96em;
+  margin-bottom: 10px;
+}
+.set-btn-danger {
+  width:100%;background:#fc5953;color:#fff;
+  border:none;border-radius:10px;padding:11px 6px;
+  margin-top:19px;font-weight:700;font-size:1.01em;cursor:pointer;
+  transition: background .2s;
+}
+.set-btn-danger:hover {background:#d92b24;}
+.set-btn-main {
+  width:100%;background:#64ffda;color:#181e2b;
+  border:none;border-radius:10px;padding:13px 8px;margin-top:25px;
+  font-weight:700;font-size:1.11em;cursor:pointer;
+  transition: background .17s;
+}
+
+@media (max-width:600px){
+  .set-wrap{padding:11px 2vw 20px 2vw;}
+  .set-title{font-size:1.47em;}
+  .set-row,.set-photo-row{flex-direction:column;align-items:stretch;}
+  .set-photo{margin:0 auto 11px auto;}
+  .set-photo-btn{margin:7px auto;}
+}
+</style>
+</head>
+<body>
+<div class="set-wrap">
+  <div class="set-title">⚙️ Settings</div>
+
+  <!-- Account -->
+  <div class="set-section-h">👤 Account</div>
+  <div class="set-photo-row">
+    <img src="https://picsum.photos/seed/avatar/84/84" id="setPhoto" class="set-photo" alt="avatar"/>
+    <input type="file" id="setPhotoInput" style="display:none;" accept="image/*"/>
+    <button class="set-photo-btn" onclick="document.getElementById('setPhotoInput').click();">Change Photo</button>
+  </div>
+  <div class="set-row">
+    <label class="set-label" for="setName">Name</label>
+    <input type="text" class="set-input" id="setName" maxlength="22"/>
+  </div>
+  <div class="set-row">
+    <label class="set-label" for="setLang">Language</label>
+    <select id="setLang" class="set-select">
+      <option value="en">English</option>
+      <option value="hi">Hindi</option>
+      <option value="es">Spanish</option>
+    </select>
+  </div>
+  <div class="set-row">
+    <label class="set-label" for="setDateFmt">Date Format</label>
+    <select id="setDateFmt" class="set-select">
+      <option value="dd/mm/yyyy">DD/MM/YYYY</option>
+      <option value="mm/dd/yyyy">MM/DD/YYYY</option>
+    </select>
+  </div>
+
+  <!-- App Theme -->
+  <div class="set-section-h">🌗 Appearance</div>
+  <div class="set-row">
+    <span class="set-label">App Theme</span>
+    <select id="setTheme" class="set-select">
+      <option value="auto">Auto</option>
+      <option value="dark">Dark</option>
+      <option value="light">Light</option>
+    </select>
+  </div>
+
+  <!-- Notifications -->
+  <div class="set-section-h">🔔 Notifications</div>
+  <div class="set-row">
+    <span class="set-label">Email Updates</span>
+    <label class="switch">
+      <input type="checkbox" id="setNotifEmail">
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div class="set-row">
+    <span class="set-label">SMS Alerts</span>
+    <label class="switch">
+      <input type="checkbox" id="setNotifSms">
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div class="set-row">
+    <span class="set-label">Push Notifications</span>
+    <label class="switch">
+      <input type="checkbox" id="setNotifPush">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <!-- Privacy / Security -->
+  <div class="set-section-h">🛡️ Privacy & Security</div>
+  <div class="set-row">
+    <span class="set-label">Profile Private</span>
+    <label class="switch">
+      <input type="checkbox" id="setPrivate">
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div class="set-row">
+    <span class="set-label">Appear Online</span>
+    <label class="switch">
+      <input type="checkbox" id="setOnline" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div class="set-row">
+    <span class="set-label">2FA SMS Login</span>
+    <label class="switch">
+      <input type="checkbox" id="set2fa">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <!-- Last Row: Danger Zone -->
+  <div class="set-section-h">⚠️ Danger Zone</div>
+  <div class="set-note">Be careful ― these actions cannot be undone!</div>
+  <button class="set-btn-danger" onclick="deleteAccount()">Delete Account</button>
+  <button class="set-btn-danger" onclick="logout()">Logout</button>
+  <!-- Save Settings button -->
+  <button class="set-btn-main" onclick="saveSettings()">Save Settings</button>
+</div>
+<script>
+// --- Demo Local Save Only, connect your backend as needed! ---
+
+function saveSettings() {
+  // Demo: gather changed settings
+  const name = document.getElementById('setName').value;
+  const lang = document.getElementById('setLang').value;
+  const dateFmt = document.getElementById('setDateFmt').value;
+  const theme = document.getElementById('setTheme').value;
+  const notifEmail = document.getElementById('setNotifEmail').checked;
+  const notifSMS = document.getElementById('setNotifSms').checked;
+  const notifPush = document.getElementById('setNotifPush').checked;
+  const priv = document.getElementById('setPrivate').checked;
+  const online = document.getElementById('setOnline').checked;
+  const _2fa = document.getElementById('set2fa').checked;
+  // Optionally use localStorage, or send AJAX to your backend
+  localStorage.setItem('setName', name);
+  localStorage.setItem('setLang', lang);
+  localStorage.setItem('setDateFmt', dateFmt);
+  localStorage.setItem('setTheme', theme);
+  localStorage.setItem('notifEmail', notifEmail);
+  localStorage.setItem('notifSMS', notifSMS);
+  localStorage.setItem('notifPush', notifPush);
+  localStorage.setItem('setPrivate', priv);
+  localStorage.setItem('setOnline', online);
+  localStorage.setItem('set2fa', _2fa);
+
+  alert('Settings saved! (Demo)');
+
+  // Change theme live (optional UX)
+  if(theme==="dark") { document.body.style.background = "#181824"; }
+  else if(theme==="light") { document.body.style.background = "#d4fff8"; }
+  else{ document.body.style.background = "linear-gradient(120deg,#181824 0%, #38e0ca 140%)"; }
+}
+// Photo upload, preview (demo, does not save to cloud)
+document.getElementById('setPhotoInput').onchange = function(e){
+  let file = e.target.files[0];
+  if(file){
+    let reader = new FileReader();
+    reader.onload = ()=>{ document.getElementById('setPhoto').src = reader.result; };
+    reader.readAsDataURL(file);
+    // TODO: Firebase Storage/file upload etc as needed here
+  }
+}
+// Delete/Lougout placeholder
+function deleteAccount(){ alert('Delete Account: Coming Soon! Ask support to permanently remove your account.'); }
+function logout(){ alert('You have been logged out. (Demo)'); window.location.href="index.html"; }
+</script>
+</body>
+</html>

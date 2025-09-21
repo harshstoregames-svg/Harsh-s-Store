@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xtreme Harsh store</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="agreement.css" />
+    <style>
+        :root {
+            --brand-color: #64ffda; /* Set your brand color here */
+        }
+        .hidden {
+            display: none !important;
+        }
+        /* HEADER NAV COLORING */
+        .nav {
+            background: #181824;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 62px;
+        }
+        .brand {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: var(--brand-color) !important;
+            text-decoration: none !important;
+            letter-spacing: 1px;
+            padding-right: 38px;
+        }
+        /* Nav Links Match Brand Color */
+        .nav-links a {
+            color: var(--brand-color) !important;
+            text-decoration: none !important;   /* Remove underline always */
+            margin: 0 14px;
+            font-weight: 500;
+            transition: color 0.18s;
+            font-size: 1em;
+            text-shadow: none;
+            position: relative;
+        }
+        .nav-links a:hover, .nav-links a:focus {
+            color: #38ccb4 !important;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+        /* Remove underline on active/focus as well */
+        .nav-links a:visited,
+        .nav-links a:active,
+        .nav-links a:focus {
+            text-decoration: none !important;
+        }
+        .search input {
+            background: #232243;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 6px 18px;
+            outline: none;
+            box-shadow: none;
+            font-size: 0.98em;
+        }
+        .btn.ghost, .btn.primary {
+            outline: none;
+        }
+        /* Responsive fix if needed */
+        @media (max-width: 600px) {
+            .nav-links {
+                flex-direction: column;
+                margin: 0;
+            }
+            .brand {
+                margin-bottom: 8px;
+            }
+        }
+    </style>
+    <!-- Firebase App and Auth SDK CDN -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <!-- Header / Nav -->
+    <header class="nav">
+        <div class="nav-left">
+            <a class="brand" href="#">Harsh's Store</a>
+            <nav class="nav-links hidden">
+                <a href="#store">Store</a>
+                <a href="library.html" target="_blank">Library</a>
+                <a href="community.html" target="_blank">Community</a>
+                <a href="chatbot.html">Chatbot</a>
+            </nav>
+        </div>
+        <div class="nav-right">
+            <div class="search">
+                <input id="searchInput" type="text" placeholder="Search apps..." />
+            </div>
+            <div id="authArea" class="auth">
+                <button id="btnSignIn" class="btn ghost">Sign In</button>
+                <button id="btnSignUp" class="btn primary">Sign Up</button>
+            </div>
+            <div id="profileArea" class="profile hidden">
+                <button id="profileBtn" class="profile-btn">
+                    <img src="https://picsum.photos/seed/avatar/40/40" alt="avatar" />
+                    <span id="profileEmail">user@example.com</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" class="chev">
+                        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </button>
+                <div id="profileMenu" class="profile-menu">
+                    <a href="account.html">Account</a>
+                    <a href="setting.html">Settings</a>
+                    <button id="btnLogout" class="menu-logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="glow"></div>
+            <canvas id="stars"></canvas>
+        </div>
+        <div class="hero-inner">
+            <h1 class="hero-title">Discover. Download. Play.</h1>
+            <p class="hero-sub">Explore new worlds with curated picks and fast downloads.</p>
+            <div class="hero-cta">
+                <a href="#store" class="btn primary large">Browse Store</a>
+                <a href="#trending" class="btn ghost large">Trending</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Store Grid -->
+    <main class="wrap">
+        <h2 id="store" class="section-title">Featured Apps</h2>
+        <div id="appsGrid" class="grid">
+            <!-- Card 1 -->
+            <article class="card" data-tags="action multiplayer">
+                <div class="thumb">
+                    <img src="https://picsum.photos/seed/app1/600/340" alt="App Cover" />
+                    <span class="badge">-30%</span>
+                </div>
+                <div class="meta">
+                    <h3>Crimson Rift</h3>
+                    <p class="tags">
+                        <span>Action</span>
+                        <span>Multiplayer</span>
+                    </p>
+                    <p class="rating">Very Positive · 4.7/5</p>
+                    <div class="actions">
+                        <a class="btn ghost sm" href="#details">Details</a>
+                        <button class="btn primary sm get-btn" data-file="soon.exe">Get</button>
+                    </div>
+                </div>
+            </article>
+            <!-- Card 2 -->
+            <article class="card" data-tags="strategy indie">
+                <div class="thumb">
+                    <img src="" alt="App Cover" />
+                </div>
+                <div class="meta">
+                    <h3>Granny:Chapter 1</h3>
+                    <p class="tags">
+                        <span>Strategy</span>
+                        <span>Indie</span>
+                    </p>
+                    <p class="rating">Mostly Positive · 4.2/5</p>
+                    <div class="actions">
+                        <a class="btn ghost sm" href="#details">Details</a>
+                        <button class="btn primary sm get-btn" data-file="0111.exe">Get</button>
+                    </div>
+                </div>
+            </article>
+            <!-- Card 3 -->
+            <article class="card" data-tags="rpg open-world">
+                <div class="thumb">
+                    <img src="Bs 5.png" alt="App Cover" />
+                    <span class="badge new">New</span>
+                </div>
+                <div class="meta">
+                    <h3>Bluestacks pie=64bit</h3>
+                    <p class="tags">
+                        <span>RPG</span>
+                        <span>Open game emulator</span>
+                    </p>
+                    <p class="rating">Overwhelmingly Positive · 4.9/5</p>
+                    <div class="actions">
+                        <a class="btn ghost sm" href="#details">Details</a>
+                        <button class="btn primary sm get-btn"
+                            data-file="BlueStacksInstaller_5.22.104.1008_native_d3f6e304205e91f3b7c95cc539111f9e_MzsxNQ==.exe">Get</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <p>© 2025 Nebula Interactive. All rights reserved.</p>
+            <nav class="footer-links">
+                <a href="terms.html" target="_blank">Terms</a>
+                <a href="privacy.html" target="_blank">Privacy</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- ✅ Agreement Popup -->
+    <div id="agreement-popup" class="popup-overlay">
+        <div class="popup">
+            <button class="close-btn">&times;</button>
+            <h2>End User License Agreement (EULA)</h2>
+            <div class="agreement-text" id="agreement-text">
+                <p><strong>Welcome!</strong> Please read the following terms carefully:</p>
+                <ul>
+                    <li>You are granted a non-transferable license to use this software.</li>
+                    <li>Reselling, redistributing, or modifying the software is prohibited.</li>
+                    <li>We are not responsible for any data loss or damages while using this software.</li>
+                    <li>Online features may require internet connection and may vary depending on region.</li>
+                    <li>Your use of this software constitutes acceptance of these terms.</li>
+                    <li>Refunds are not available after download.</li>
+                    <li>Any violation of these terms may result in suspension or termination of service.</li>
+                    <li>Updates may automatically install to improve functionality and security.</li>
+                    <li>Support is provided “as is” and may be limited depending on your location.</li>
+                </ul>
+                <p>Scroll down to enable the <b>I Agree</b> button.</p>
+            </div>
+            <div class="actions">
+                <input type="checkbox" id="agree-checkbox" disabled>
+                <label for="agree-checkbox">I Agree</label>
+                <br>
+                <button id="confirm-btn" disabled>Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign In Modal -->
+    <div id="modalSignin" class="modal">
+        <div class="modal-card">
+            <button class="modal-close" data-close>×</button>
+            <h3>Sign In</h3>
+            <form id="formSignin" class="form">
+                <label>Email
+                    <input type="email" name="email" placeholder="name@example.com" required />
+                </label>
+                <label>Password
+                    <input type="password" name="password" placeholder="••••••••" required minlength="6" />
+                </label>
+                <button type="submit" class="btn primary full">Sign In</button>
+                <p class="muted">No account? <a href="#" id="toSignup">Create one</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="modalSignup" class="modal">
+        <div class="modal-card">
+            <button class="modal-close" data-close>×</button>
+            <h3>Create Account</h3>
+            <form id="formSignup" class="form">
+                <label>Email
+                    <input type="email" name="email" placeholder="name@example.com" required />
+                </label>
+                <label>Password
+                    <input type="password" name="password" placeholder="Min 6 chars" required minlength="6" />
+                </label>
+                <label>Confirm Password
+                    <input type="password" name="confirm" placeholder="Repeat password" required minlength="6" />
+                </label>
+                <button type="submit" class="btn primary full">Sign Up</button>
+                <p class="muted">Have an account? <a href="#" id="toSignin">Sign in</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="app.js"></script>
+    <script src="firebase-auth.js"></script>
+    <!-- ✅ Agreement Logic + GET BUTTON LOGIN CHECK -->
+    <script>
+        const getButtons = document.querySelectorAll(".get-btn");
+        const popup = document.getElementById("agreement-popup");
+        const closeBtn = document.querySelector(".close-btn");
+        const confirmBtn = document.getElementById("confirm-btn");
+        const checkbox = document.getElementById("agree-checkbox");
+        const agreementText = document.getElementById("agreement-text");
+
+        let currentDownload = "";
+
+        getButtons.forEach(btn => {
+            btn.addEventListener("click", (event) => {
+                // AUTH CHECK!
+                const user = firebase.auth().currentUser;
+                if (!user) {
+                    event.preventDefault();
+                    // Show Sign In Modal (same as Sign In button does)
+                    document.getElementById("modalSignin").style.display = "flex";
+                    return;
+                }
+                // Logged in: normal flow
+                currentDownload = btn.getAttribute("data-file");
+                popup.style.display = "flex";
+                confirmBtn.disabled = true;
+                checkbox.checked = false;
+                checkbox.disabled = true;
+                agreementText.scrollTop = 0;
+            });
+        });
+
+        closeBtn.addEventListener("click", () => {
+            popup.style.display = "none";
+        });
+
+        agreementText.addEventListener("scroll", () => {
+            if (agreementText.scrollTop + agreementText.clientHeight >= agreementText.scrollHeight) {
+                checkbox.disabled = false;
+            }
+        });
+
+        checkbox.addEventListener("change", () => {
+            confirmBtn.disabled = !checkbox.checked;
+        });
+
+        confirmBtn.addEventListener("click", () => {
+            popup.style.display = "none";
+            if (currentDownload) {
+                const a = document.createElement("a");
+                a.href = currentDownload;
+                a.setAttribute("download", "");
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            }
+        });
+
+        // ------------ NAVIGATION LINKS LOGIN LOGIC ------------
+        window.addEventListener('DOMContentLoaded', function () {
+            // Firebase initialization (replace with your config)
+            const firebaseConfig = {
+                // YOUR FIREBASE CONFIG HERE
+            };
+            if (!firebase.apps.length) {
+                firebase.initializeApp(firebaseConfig);
+            }
+            firebase.auth().onAuthStateChanged(function(user) {
+                const navLinks = document.querySelector('.nav-links');
+                const profileArea = document.getElementById('profileArea');
+                const authArea = document.getElementById('authArea');
+                if (user) {
+                    navLinks.classList.remove('hidden');
+                    profileArea.classList.remove('hidden');
+                    authArea.classList.add('hidden');
+                    document.getElementById('profileEmail').textContent = user.email;
+                } else {
+                    navLinks.classList.add('hidden');
+                    profileArea.classList.add('hidden');
+                    authArea.classList.remove('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>My Account - Xtreme Harsh Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<style>
+body {
+    background: linear-gradient(120deg, #23243a 0%, #2bdfbe 100%);
+    font-family: 'Inter', Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    color: #f6fffc;
+}
+.acc-container {
+    max-width: 410px;
+    margin: 45px auto 0 auto;
+    background: #212344;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px #31ffd944;
+    padding: 33px 23px 24px 23px;
+    position: relative;
+}
+.acc-title {text-align:center;font-size:1.33em;color:#64ffda;font-weight:700;margin-bottom:22px;}
+.acc-profile-img {display:block; margin:0 auto 12px;width:88px;height:88px;object-fit:cover;border-radius:50%;box-shadow:0 0 18px #50fde74c; border:4px solid #191b26;}
+.acc-upload-btn {margin:0 auto 11px auto;display:block;}
+.acc-field-label {color:#8ffee1;font-size:1.02em; font-weight:600; margin:13px 0 3px 0;}
+.acc-input, .acc-select {width:100%;padding:8.5px 9px;border-radius:8px;border:none;background:#262b4b;margin-bottom:4px;}
+.acc-btn {width:100%;background:#64ffda;color:#191b26;border:none;border-radius:10px;padding:10px 6px;margin-top:14px;font-weight:700;font-size:1.03em;cursor:pointer;}
+.acc-btn:hover {background:#44b8a6;}
+.acc-link-btn {background:none;border:none;color:#31ffd9;font-weight:600;margin-left:7px; cursor:pointer;}
+.acc-sec-title {margin:19px 0 4px 0; color:#ffc564; font-size:1.13em;}
+.pri-row {display:flex;align-items:center;justify-content:space-between;}
+#acc-phone-row input {width:70%;}
+.acc-note {color:#b1f7c6; font-size:0.93em; margin:7px 0;}
+@media (max-width:550px){
+    .acc-container {max-width:98vw;}
+}
+</style>
+</head>
+<body>
+<div class="acc-container">
+    <div class="acc-title">Account Settings</div>
+    <img src="https://picsum.photos/seed/avatar/84/84" class="acc-profile-img" id="accProfImg" alt="Profile" />
+    <input type="file" id="accImgInput" style="display:none;" accept="image/*"/>
+    <button class="acc-upload-btn acc-btn" onclick="document.getElementById('accImgInput').click();">Change Photo</button>
+    <label class="acc-field-label" for="accName">Name</label>
+    <input type="text" class="acc-input" id="accName"/>
+    <label class="acc-field-label" for="accEmail">Email</label>
+    <input type="email" class="acc-input" id="accEmail" disabled />
+    <button class="acc-btn" id="btnEmailUpdate">Change Email</button>
+    <span class="acc-note" id="emailVerifiedNote"></span>
+    <label class="acc-field-label" for="accPass">Change Password</label>
+    <input type="password" class="acc-input" id="accPass" minlength="6" placeholder="New password"/>
+    <button class="acc-btn" id="btnPassUpdate">Update Password</button>
+    <div class="acc-sec-title">Phone (2FA, Security)</div>
+    <div id="acc-phone-row">
+      <select class="acc-select" id="accCountry">
+        <option value="+91">India +91</option>
+        <option value="+1">USA +1</option>
+        <option value="+44">UK +44</option>
+        <option value="+971">UAE +971</option>
+        <option value="+61">Australia +61</option>
+      </select>
+      <input type="tel" class="acc-input" id="accPhone" placeholder="Phone Number"/>
+      <button class="acc-btn" id="btnPhoneOTP">Send OTP</button>
+      <input type="text" class="acc-input" id="accOtp" placeholder="Enter OTP" style="display:none; margin-top:3px;">
+      <button class="acc-btn" id="btnPhoneVerify" style="display:none;">Verify OTP</button>
+      <div id="recaptcha-container"></div>
+    </div>
+    <span class="acc-note">Add/verify phone to enable SMS based 2-factor authentication for advanced security.</span>
+    <div class="acc-sec-title">Privacy & Security</div>
+    <div class="pri-row">
+      <span>2FA via Phone (SMS)</span>
+      <input type="checkbox" id="acc2faToggle"/>
+    </div>
+    <button class="acc-btn" id="btnSaveAll" style="margin-top:22px;">Save Changes</button>
+</div>
+<script>
+// ---- FILL THIS WITH YOUR FIREBASE CONFIG! ----
+const firebaseConfig = {
+  // YOUR_FIREBASE_CONFIG_HERE
+};
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const storage = firebase.storage();
+
+function notify(msg) { alert(msg); }
+
+// Load initial user details into form
+auth.onAuthStateChanged(user=>{
+ if(!user){ window.location.href='index.html'; return; }
+ document.getElementById('accName').value = user.displayName || "";
+ document.getElementById('accProfImg').src = user.photoURL || "https://picsum.photos/seed/avatar/84/84";
+ document.getElementById('accEmail').value = user.email;
+ document.getElementById('emailVerifiedNote').innerHTML = user.emailVerified ? "<span style='color:#7bf96e'>Verified</span>" : "<span style='color:#ffb1b1'>Not verified</span>";
+ document.getElementById('acc2faToggle').checked = !!user.phoneNumber;
+ if(user.phoneNumber){
+   document.getElementById('accPhone').value = user.phoneNumber;
+   document.getElementById('accPhone').disabled = true;
+ }
+});
+
+// Preview uploaded image
+let photoFile = null;
+document.getElementById('accImgInput').onchange = function(e){
+ let file = e.target.files[0];
+ photoFile = file || null;
+ if(file){
+   let reader = new FileReader();
+   reader.onload = ()=>{ document.getElementById('accProfImg').src = reader.result; };
+   reader.readAsDataURL(file);
+ }
+};
+
+// Save Changes Button (name+photo single update)
+document.getElementById('btnSaveAll').onclick = async ()=>{
+ let user = auth.currentUser;
+ let name = document.getElementById('accName').value;
+ let updatedPhotoURL = user.photoURL;
+
+ // If new photo selected, upload
+ if(photoFile){
+   let ref = storage.ref('profile-pics/'+user.uid+'.jpg');
+   await ref.put(photoFile);
+   updatedPhotoURL = await ref.getDownloadURL();
+ }
+
+ await user.updateProfile({displayName: name, photoURL: updatedPhotoURL});
+ // Save to localStorage for home page nav/profile instant update
+ localStorage.setItem('H_userPhoto', updatedPhotoURL);
+ localStorage.setItem('H_userName', name);
+
+ alert('Changes saved!');
+ window.location.href = "index.html";
+};
+
+// Email
+document.getElementById('btnEmailUpdate').onclick = ()=>{
+ let newEmail = prompt("Enter new email:");
+ if(!newEmail || !/\S+@\S+\.\S+/.test(newEmail)) return notify("Invalid email!");
+ auth.currentUser.updateEmail(newEmail)
+ .then(()=>{
+   auth.currentUser.sendEmailVerification();
+   notify("Email updated! Please verify from your inbox.");
+   document.getElementById('accEmail').value = newEmail;
+ }).catch(e=>notify(e.message));
+};
+// Password
+document.getElementById('btnPassUpdate').onclick = ()=>{
+ let newPass = document.getElementById('accPass').value;
+ if(!newPass || newPass.length<6) return notify("Enter a new password (min 6 chars)!");
+ auth.currentUser.updatePassword(newPass)
+   .then(()=>{notify('Password updated!'); document.getElementById('accPass').value=''; })
+   .catch(e=>notify(e.message));
+};
+// PHONE / 2FA
+let confirmResult = null;
+document.getElementById('btnPhoneOTP').onclick = function(){
+ let cc = document.getElementById('accCountry').value;
+ let phone = cc + document.getElementById('accPhone').value.replace(/[^0-9]/g,'');
+ if(phone.length < 8) return notify("Enter a valid phone number.");
+ window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {size:'invisible'});
+ auth.currentUser.linkWithPhoneNumber(phone, window.recaptchaVerifier)
+ .then((res)=>{
+   confirmResult = res;
+   document.getElementById('accOtp').style.display='block';
+   document.getElementById('btnPhoneVerify').style.display='block';
+   notify("OTP sent! Enter it below.");
+ }).catch(e=>notify(e.message));
+};
+document.getElementById('btnPhoneVerify').onclick = function(){
+ let code = document.getElementById('accOtp').value.trim();
+ if(!confirmResult) return notify("Send OTP first.");
+ confirmResult.confirm(code).then((res)=>{
+   notify("Phone linked to account!");
+   document.getElementById('accOtp').style.display='none';
+   document.getElementById('btnPhoneVerify').style.display='none';
+   document.getElementById('accPhone').disabled = true;
+   document.getElementById('acc2faToggle').checked = true;
+ }).catch(e=>notify("Wrong OTP!"));
+};
+</script>
+</body>
+</html>

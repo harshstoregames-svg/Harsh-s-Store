@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Community Tab - Xtreme Harsh Store</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0; padding:0;
+    font-family: 'Inter',Arial,sans-serif;
+    background: linear-gradient(120deg,#161b23 0%, #1fd1c6 110%);
+    min-height:100vh;
+    color: #f8faff;
+}
+
+.container-comm {
+    max-width: 970px;
+    margin: 42px auto 0 auto;
+    padding: 0 3vw 60px 3vw;
+}
+
+.com-title {
+    font-family: 'Montserrat',Arial,sans-serif;
+    font-size: 2.2em;
+    color: #1fd1c6;
+    letter-spacing: 0.06em;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 12px;
+    text-shadow:0 5px 24px #1fd1c74d;
+    padding-top:12px;
+}
+.com-lead {
+    text-align: center;
+    color: #62ded6;
+    font-size: 1.17em;
+    margin-bottom: 34px;
+    letter-spacing: .03em;
+}
+.events-section {
+    margin-bottom: 48px;
+}
+.events-title {
+    font-size: 1.34em;
+    font-weight: 700;
+    color: #18b6b1;
+    margin-bottom: 18px;
+    letter-spacing: 0.04em;
+    text-shadow:0 3px 16px #4aefda3f;
+}
+.events-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+}
+.event-card {
+    background: linear-gradient(120deg,#232950 60%, #1fd1c6 220%);
+    color: #fff;
+    border-radius: 22px;
+    box-shadow: 0 4px 30px 0 #41e2cb31;
+    padding: 32px 26px 26px 26px;
+    min-width: 265px; max-width: 350px; min-height: 130px;
+    display: flex; flex-direction: column; align-items: center;
+    transition: transform 0.28s cubic-bezier(.25,.8,.25,1), box-shadow 0.18s;
+    position: relative;
+    will-change: transform;
+}
+.event-card:hover {
+    transform: scale(1.045) rotate(-1.1deg);
+    box-shadow: 0 7px 54px #6df4e052;
+}
+.event-logo {
+    font-size: 2.3em;
+    margin-bottom: 10px;
+    animation: float-up-down 2.2s infinite cubic-bezier(.43,1.54,.46,.77);
+}
+@keyframes float-up-down {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+    100% {transform: translateY(0);}
+}
+
+/* Special Animated Card */
+.comingsoon-glow {
+    position: absolute; left: -5vw; right:-5vw; bottom:-6px; top:0;
+    background: radial-gradient(circle,#1fd1c670 20%,transparent 80%);
+    filter: blur(15px);
+    z-index: 0;
+    border-radius: 36px;
+    animation: glowPulse 3.6s infinite alternate;
+    pointer-events: none;
+}
+@keyframes glowPulse{
+    0%{opacity:0.54;}
+    100%{opacity:1;}
+}
+
+.comingsoon-anim {
+    font-size: 1.19em;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: .02em;
+    background-image: linear-gradient(98deg, #fffbe8 25%, #6ef0df 65%, #19e8cf 95%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter:drop-shadow(0 2px 38px #19e8cf44);
+    animation: flickerAnim 2.7s infinite alternate;
+}
+@keyframes flickerAnim {
+    0% {opacity:0.63;}
+    50% {opacity:1;}
+    100% {opacity:0.92;}
+}
+
+.event-desc {
+    font-size: 1em;
+    color: #e4f8f6;
+    text-align: center;
+    margin-top: 8px;
+    letter-spacing: .01em;
+}
+
+@media (max-width:720px){
+    .container-comm{padding: 0 1vw 44px 1vw;}
+    .events-list{gap: 9vw;}
+    .event-card{min-width: 83vw;max-width:98vw;}
+}
+</style>
+</head>
+<body>
+<div class="container-comm">
+    <div class="com-title">🌐 Community Hub</div>
+    <div class="com-lead">Your space for events, connections, inspiration and the spirit of gaming.<br>
+    <b>Together, we create legends!</b></div>
+
+    <!-- Upcoming Events Section -->
+    <section class="events-section">
+        <div class="events-title">🚀 Upcoming Events</div>
+        <div class="events-list">
+
+            <!-- COMING SOON animated event card -->
+            <div class="event-card" style="position:relative;">
+                <div class="comingsoon-glow"></div>
+                <div class="event-logo">✨</div>
+                <div class="comingsoon-anim" id="comingsoonText"></div>
+                <div class="event-desc">We're cooking up something big! Stay tuned for surprises, rewards and a grand journey soon...</div>
+            </div>
+
+            <!-- Regular Inspiration messages/cards -->
+            <div class="event-card">
+                <div class="event-logo">🔥</div>
+                <div style="font-weight: 800; font-size:1.16em; color:#fffbe8;">Monthly Clan Wars</div>
+                <div class="event-desc">
+                    Team up, show your skills, and climb the leaderboard. Only the boldest win legendary rewards!
+                </div>
+            </div>
+            <div class="event-card">
+                <div class="event-logo">🎉</div>
+                <div style="font-weight:800; font-size:1.16em;">Community Night Live</div>
+                <div class="event-desc">
+                    Join our Friday stream party with fun games, quizzes, and mystery giveaways. Bring your friends!
+                </div>
+            </div>
+            <div class="event-card">
+                <div class="event-logo">🌟</div>
+                <div style="font-weight:800; font-size:1.16em;">Player Spotlight</div>
+                <div class="event-desc">
+                    We celebrate YOU! Share highlights, fan art, or epic moments and get featured in our Hall of Fame.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Motivational/Feel good Community highlights -->
+    <section class="events-section">
+        <div class="events-title">💪 Spirit & Inspiration</div>
+        <div class="events-list">
+            <div class="event-card">
+                <div class="event-logo">🚩</div>
+                <div style="font-weight:800;">Rise as One</div>
+                <div class="event-desc">Alone we can play, together we can conquer. <b>Unleash your spirit.</b></div>
+            </div>
+            <div class="event-card">
+                <div class="event-logo">⚡</div>
+                <div style="font-weight:800;">Stay Charged</div>
+                <div class="event-desc">Keep your energy high, team motivated and heart full of <span style="color:#ffd300;">JOSH!</span></div>
+            </div>
+            <div class="event-card">
+                <div class="event-logo">🏆</div>
+                <div style="font-weight:800;">Every Game Counts</div>
+                <div class="event-desc">Win or lose, every game is a step towards mastery. <b>Keep grinding, Champion!</b></div>
+            </div>
+            <div class="event-card">
+                <div class="event-logo">🔥</div>
+                <div style="font-weight:800;">Bring on the Josh!</div>
+                <div class="event-desc">Hamare community mein har waqt Josh hai, har dil ek hi beat ― gaming ki! 🚀</div>
+            </div>
+        </div>
+    </section>
+</div>
+<script>
+// Typewriter Animation for coming soon message
+const msg = "Coming Soon: A New Journey!!";
+const target = document.getElementById('comingsoonText');
+target.innerHTML = ""; // clear first
+let idx = 0;
+function typeLoop(){
+    if(idx<msg.length){
+        target.innerHTML = msg.slice(0,idx+1) + '<span style="display:inline-block;width:10px;background:#fffbe8;height:1.1em;animation:blink .9s infinite;"></span>';
+        idx++;
+        setTimeout(typeLoop, 55);
+    }else{
+        target.innerHTML = msg;
+    }
+}
+typeLoop();
+</script>
+</body>
+</html>
